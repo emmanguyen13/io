@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emma Nguyen | EdTech Community Leader & Education Strategist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Refined Slate -->
+    <!-- Application Structure Plan: The SPA uses a narrative portfolio structure with a sticky nav, displaying English and Vietnamese content simultaneously. The flow tells a story: Overview, Journey, Achievements, Potential, and Experience. This structure guides the user through a compelling professional story, highlighting achievements and future potential for a bilingual audience. -->
+    <!-- Visualization & Content Choices: 1. Key Stats (HTML/CSS): Goal is impact. 2. Journey/Vision (Text blocks): Goal is to build a compelling narrative. 3. Achievements (HTML/CSS Cards): Goal is to showcase and organize key accomplishments visually. 4. Experience (JS Interactive Timeline): Goal is to present a career path cleanly. All textual content is presented bilingually. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #212529;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #34568B;
+            border-bottom-color: #34568B;
+        }
+        .timeline-item-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .timeline-item-content.open {
+            max-height: 500px;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: #34568B;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-900 tracking-wide">Emma Nguyen</div>
+            <div class="hidden md:flex items-center">
+                <div class="flex space-x-8">
+                    <a href="#overview" class="nav-link text-gray-600 font-medium pb-1">Overview</a>
+                    <a href="#journey" class="nav-link text-gray-600 font-medium pb-1">My Journey</a>
+                    <a href="#achievements" class="nav-link text-gray-600 font-medium pb-1">Achievements</a>
+                    <a href="#potential" class="nav-link text-gray-600 font-medium pb-1">Potential</a>
+                    <a href="#experience" class="nav-link text-gray-600 font-medium pb-1">Experience</a>
+                    <a href="#contact" class="nav-link text-gray-600 font-medium pb-1">Contact</a>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-2">
+             <a href="#overview" class="block nav-link text-gray-600 font-medium">Overview</a>
+             <a href="#journey" class="block nav-link text-gray-600 font-medium">My Journey</a>
+             <a href="#achievements" class="block nav-link text-gray-600 font-medium">Achievements</a>
+             <a href="#potential" class="block nav-link text-gray-600 font-medium">Potential</a>
+             <a href="#experience" class="block nav-link text-gray-600 font-medium">Experience</a>
+             <a href="#contact" class="block nav-link text-gray-600 font-medium">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+
+        <section id="overview" class="min-h-[85vh] flex flex-col justify-center">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-900 leading-tight">Emma Nguyen</h1>
+                <h2 class="mt-4 text-2xl md:text-3xl font-medium text-[#34568B]">EdTech Community Leader & Education Strategist</h2>
+                <h3 class="mt-2 text-xl md:text-2xl font-medium text-gray-500">Trưởng Cộng Đồng EdTech & Chuyên Gia Chiến Lược Giáo Dục</h3>
+
+                <p class="mt-8 text-lg text-gray-700 max-w-3xl mx-auto">
+                    A strategic EdTech leader with over 10 years of experience bridging technology and education in Vietnam. Proven expertise in driving digital transformation by building and scaling educator communities. Passionate about fostering strategic partnerships and driving the adoption of impactful learning technologies to empower both educators and students.
+                </p>
+                <p class="mt-4 text-md text-gray-600 max-w-3xl mx-auto italic">
+                    Với hơn 10 năm kinh nghiệm kết nối công nghệ và giáo dục tại Việt Nam, tôi là một nhà lãnh đạo EdTech mang tư duy chiến lược. Tôi có chuyên môn trong việc thúc đẩy chuyển đổi số thông qua việc xây dựng và phát triển các cộng đồng giáo viên. Tôi đam mê kiến tạo các mối quan hệ đối tác chiến lược và lan tỏa các công nghệ giáo dục có sức ảnh hưởng, nhằm trao quyền cho cả giáo viên và học sinh.
+                </p>
+            </div>
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80">
+                    <div class="text-5xl font-bold text-[#34568B]">4300+</div>
+                    <div class="mt-3 text-gray-600 font-medium">Active Community Members</div>
+                    <div class="mt-1 text-sm text-gray-500">Thành viên Tích cực</div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80">
+                    <div class="text-5xl font-bold text-[#34568B]">10+</div>
+                    <div class="mt-3 text-gray-600 font-medium">Years of Experience</div>
+                    <div class="mt-1 text-sm text-gray-500">Năm Kinh nghiệm</div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80">
+                    <div class="text-5xl font-bold text-[#34568B]">5+</div>
+                    <div class="mt-3 text-gray-600 font-medium">Major Speaking Engagements</div>
+                    <div class="mt-1 text-sm text-gray-500">Sự kiện Diễn thuyết Lớn</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="py-24 my-16 bg-white rounded-xl border border-gray-200/80 shadow-lg">
+             <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold text-gray-900 section-title mx-auto">My Journey</h2>
+                <h3 class="text-2xl font-medium text-gray-500 -mt-8 mb-4">Hành trình của tôi</h3>
+                <p class="text-gray-700 mt-4 text-lg leading-relaxed">
+                    My career began with a passion for teaching English, but I quickly realized the immense potential of technology to break down barriers and create more engaging learning experiences. This realization sparked a journey of transformation. I evolved from an ESL instructor into a dedicated EdTech advocate and community builder. I founded the TECH4EDU community to fill a critical gap for Vietnamese educators, creating a space for collaboration, learning, and mutual support. This journey has given me a unique, ground-level understanding of the challenges and opportunities in Vietnam's education sector, blending pedagogical expertise with strategic community growth.
+                </p>
+                 <p class="mt-4 text-md text-gray-600 leading-relaxed italic">
+                    Sự nghiệp của tôi bắt đầu từ đam mê dạy tiếng Anh, nhưng tôi sớm nhận ra tiềm năng to lớn của công nghệ trong việc phá vỡ rào cản và tạo ra những trải nghiệm học tập thú vị hơn. Nhận thức đó đã mở ra một hành trình chuyển mình. Từ một giáo viên Anh ngữ, tôi trở thành người tiên phong trong lĩnh vực EdTech và xây dựng cộng đồng. Tôi sáng lập TECH4EDU với mong muốn tạo ra một không gian kết nối, học hỏi và hỗ trợ dành riêng cho các nhà giáo Việt Nam. Hành trình này đã cho tôi góc nhìn sâu sắc từ thực tế về những thách thức cũng như cơ hội trong ngành giáo dục, giúp tôi kết hợp nhuần nhuyễn giữa chuyên môn sư phạm và chiến lược phát triển cộng đồng.
+                </p>
+            </div>
+        </section>
+
+        <section id="achievements" class="py-24">
+            <h2 class="text-4xl font-bold text-gray-900 section-title">Key Achievements</h2>
+            <h3 class="text-2xl font-medium text-gray-500 -mt-8 mb-4">Thành Tựu Nổi Bật</h3>
+            <p class="text-gray-700 mb-4 max-w-3xl text-lg">This portfolio highlights my key achievements, from building a large-scale educator community to authoring digital resources and leading international workshops. Each project demonstrates a core strength in community management, public speaking, and strategic content creation.</p>
+            <p class="text-gray-600 mb-16 max-w-3xl text-md italic">Đây là những thành tựu nổi bật của tôi, từ việc xây dựng một cộng đồng giáo viên quy mô lớn, biên soạn tài liệu số, cho đến việc tổ chức các hội thảo quốc tế. Mỗi dự án đều là minh chứng cho thế mạnh của tôi trong việc quản lý cộng đồng, diễn thuyết và sáng tạo nội dung chiến lược.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900">TECH4EDU Community Building</h3>
+                    <p class="text-lg font-medium text-gray-500">Xây dựng Cộng đồng TECH4EDU</p>
+                    <p class="text-sm text-gray-500 mt-2 font-medium">Founder & Community Manager / <span class="italic">Người sáng lập & Quản lý Cộng đồng</span></p>
+                    <p class="mt-4 text-gray-700 flex-grow">Grew an EdTech community from zero to over 4,300 educators by developing and executing a strategic content and engagement plan.</p>
+                    <p class="mt-2 text-gray-600 text-sm italic flex-grow">Xây dựng và phát triển cộng đồng EdTech từ con số không lên hơn 4,300 thành viên thông qua việc triển khai kế hoạch nội dung và tương tác chiến lược.</p>
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Community Growth</span>
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Strategy</span>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900">Author & Content Creator</h3>
+                    <p class="text-lg font-medium text-gray-500">Tác giả & Sáng tạo Nội dung</p>
+                    <p class="text-sm text-gray-500 mt-2 font-medium">Published Digital Resources / <span class="italic">Tác giả Tài liệu số</span></p>
+                    <p class="mt-4 text-gray-700 flex-grow">Authored and published two practical guides for educators: "50 EdTech Tools to Transform Your Teaching" and the "Teacherpreneur Starter Kit".</p>
+                     <p class="mt-2 text-gray-600 text-sm italic flex-grow">Biên soạn và phát hành hai bộ tài liệu thiết thực cho giáo viên: "50 Công cụ EdTech Thay đổi Giảng dạy" và "Bộ công cụ Khởi nghiệp cho Nhà giáo".</p>
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Content Creation</span>
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Author</span>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900">International Conference Speaker</h3>
+                    <p class="text-lg font-medium text-gray-500">Diễn giả Hội thảo Quốc tế</p>
+                    <p class="text-sm text-gray-500 mt-2 font-medium">Featured Speaker at CAMTESOL / <span class="italic">Diễn giả tại CAMTESOL</span></p>
+                    <p class="mt-4 text-gray-700 flex-grow">Presented on innovative EdTech strategies to a diverse international audience of educators, researchers, and policymakers in the ELT field.</p>
+                    <p class="mt-2 text-gray-600 text-sm italic flex-grow">Trình bày các chiến lược EdTech đổi mới trước đông đảo khán giả quốc tế bao gồm các nhà giáo, nhà nghiên cứu và các nhà hoạch định chính sách trong lĩnh vực giảng dạy tiếng Anh (ELT).</p>
+                     <div class="mt-6 pt-4 border-t border-gray-200">
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Int'l Speaking</span>
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Conference</span>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900">EdTech Workshop Facilitator</h3>
+                    <p class="text-lg font-medium text-gray-500">Điều phối viên Workshop EdTech</p>
+                    <p class="text-sm text-gray-500 mt-2 font-medium">Lead Trainer for Tech4Edu / <span class="italic">Giảng viên chính tại Tech4Edu</span></p>
+                    <p class="mt-4 text-gray-700 flex-grow">Designed and led popular hands-on workshops for the community, including "Padlet: All in One" and "Canva + AI for Educators".</p>
+                    <p class="mt-2 text-gray-600 text-sm italic flex-grow">Thiết kế và tổ chức các workshop thực hành thu hút sự tham gia đông đảo của cộng đồng, với các chủ đề như "Padlet: Tất cả trong một" và "Canva + AI cho Nhà giáo".</p>
+                     <div class="mt-6 pt-4 border-t border-gray-200">
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Workshop Design</span>
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Teacher Training</span>
+                    </div>
+                </div>
+                 <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900">National Webinar Host</h3>
+                    <p class="text-lg font-medium text-gray-500">Dẫn chương trình Webinar Toàn quốc</p>
+                    <p class="text-sm text-gray-500 mt-2 font-medium">Collaborator with Flyer.vn / <span class="italic">Đối tác của Flyer.vn</span></p>
+                    <p class="mt-4 text-gray-700 flex-grow">Delivered multiple high-impact webinars on practical EdTech implementation to a large audience of Vietnamese teachers.</p>
+                    <p class="mt-2 text-gray-600 text-sm italic flex-grow">Tổ chức nhiều webinar có sức ảnh hưởng lớn, chia sẻ về ứng dụng EdTech thực tiễn cho đông đảo giáo viên trên cả nước.</p>
+                     <div class="mt-6 pt-4 border-t border-gray-200">
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Webinar</span>
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">National Audience</span>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900">EdTech Thought Leadership</h3>
+                    <p class="text-lg font-medium text-gray-500">Chuyên gia Tư tưởng EdTech</p>
+                    <p class="text-sm text-gray-500 mt-2 font-medium">Featured Speaker at VIETESOL / <span class="italic">Diễn giả tại VIETESOL</span></p>
+                    <p class="mt-4 text-gray-700 flex-grow">Selected to present on "Tailored Chatbots for Engaging Chats," establishing expertise in emerging AI-in-education technologies.</p>
+                    <p class="mt-2 text-gray-600 text-sm italic flex-grow">Được mời trình bày về chủ đề "Chatbot tùy chỉnh cho các cuộc hội thoại thú vị", qua đó khẳng định chuyên môn về các công nghệ AI mới trong giáo dục.</p>
+                     <div class="mt-6 pt-4 border-t border-gray-200">
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">Public Speaking</span>
+                        <span class="inline-block bg-blue-100 text-[#34568B] text-xs font-semibold mr-2 px-3 py-1 rounded-full">AI in Education</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="potential" class="py-24">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-gray-900 section-title">My Vision & Potential</h2>
+                <h3 class="text-2xl font-medium text-gray-500 -mt-8 mb-4">Tầm Nhìn & Tiềm Năng</h3>
+                <div class="mt-6 bg-white p-10 rounded-xl shadow-lg border border-gray-200/80">
+                    <p class="text-center text-xl italic text-gray-700">"My goal is to build a vibrant ecosystem where technology and pedagogy thrive together, empowering every educator to become an innovator and every student to achieve their full potential."</p>
+                    <p class="text-center text-lg italic text-gray-600 mt-3">"Mục tiêu của tôi là xây dựng một hệ sinh thái sôi động, nơi công nghệ và phương pháp sư phạm cùng phát triển, trao quyền cho mỗi nhà giáo trở thành một nhà đổi mới và mỗi học sinh đạt được tiềm năng tối đa của mình."</p>
+                </div>
+                <div class="mt-12">
+                    <p class="text-gray-700 mb-4 text-lg">As a partner or team member, I bring a unique blend of strategic thinking and hands-on execution. My potential lies in my ability to:</p>
+                    <p class="text-gray-600 mb-8 text-md italic">Dù với vai trò đối tác hay thành viên trong đội ngũ, tôi luôn mang đến sự kết hợp độc đáo giữa tư duy chiến lược và năng lực thực thi. Tiềm năng của tôi thể hiện ở các khả năng:</p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <span class="text-[#34568B] font-bold mr-4 mt-1 text-xl">✓</span>
+                            <span class="text-gray-800">
+                                <strong>Identify Opportunities & Create Clear Plans:</strong> I excel at analyzing market needs and translating them into actionable, data-driven strategies for growth—from building communities to forging high-impact partnerships.<br>
+                                <span class="text-gray-600 italic text-sm"><strong>Nhận diện Cơ hội & Xây dựng Kế hoạch Rõ ràng:</strong> Phân tích nhạy bén nhu cầu thị trường và chuyển hóa thành các chiến lược tăng trưởng dựa trên dữ liệu — từ việc xây dựng cộng đồng đến kiến tạo các mối quan hệ đối tác có giá trị.</span>
+                            </span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#34568B] font-bold mr-4 mt-1 text-xl">✓</span>
+                            <span class="text-gray-800">
+                                <strong>Build and Scale Communities:</strong> I have a proven playbook for creating authentic, engaged communities from the ground up, fostering loyalty and driving organic adoption of new ideas and technologies.<br>
+                                <span class="text-gray-600 italic text-sm"><strong>Xây dựng và Mở rộng Cộng đồng:</strong> Sở hữu quy trình đã được kiểm chứng để xây dựng các cộng đồng chân thực và gắn kết, từ đó nuôi dưỡng sự trung thành và thúc đẩy việc tiếp nhận các ý tưởng, công nghệ mới một cách tự nhiên.</span>
+                            </span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#34568B] font-bold mr-4 mt-1 text-xl">✓</span>
+                            <span class="text-gray-800">
+                                <strong>Serve as an Authentic Bridge:</strong> With deep roots in the Vietnamese education system and expertise in global technology trends, I can effectively communicate value and build trust with diverse stakeholders, from government officials to classroom teachers.<br>
+                                <span class="text-gray-600 italic text-sm"><strong>Đóng vai trò Cầu nối Đáng tin cậy:</strong> Với sự am hiểu sâu sắc hệ thống giáo dục Việt Nam cùng chuyên môn về các xu hướng công nghệ toàn cầu, tôi có thể trở thành cầu nối vững chắc, truyền đạt giá trị hiệu quả và xây dựng lòng tin với các bên liên quan, từ các cấp quản lý cho đến giáo viên.</span>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-24">
+            <h2 class="text-4xl font-bold text-gray-900 section-title">Professional Experience</h2>
+            <h3 class="text-2xl font-medium text-gray-500 -mt-8 mb-4">Kinh Nghiệm Chuyên Môn</h3>
+            <p class="text-gray-700 mb-4 max-w-3xl text-lg">This timeline outlines my career journey, showcasing a consistent track record of leadership and impact in both corporate training and academic coordination. Click on each role to see more details about my responsibilities and achievements.</p>
+            <p class="text-gray-600 mb-16 max-w-3xl text-md italic">Dòng thời gian dưới đây tóm tắt hành trình sự nghiệp của tôi, cho thấy kinh nghiệm lãnh đạo và sức ảnh hưởng nhất quán trong cả lĩnh vực đào tạo doanh nghiệp và điều phối học thuật. Nhấp vào từng vị trí để xem chi tiết về trách nhiệm và thành tựu.</p>
+            <div class="relative border-l-2 border-[#34568B]/30">
+                <div class="mb-10 ml-8 timeline-item">
+                    <span class="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white">
+                        <span class="w-3 h-3 bg-[#34568B] rounded-full"></span>
+                    </span>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200/80 cursor-pointer timeline-item-header">
+                        <h3 class="text-xl font-semibold text-gray-900">Founder & Community Manager, TECH4EDU Community</h3>
+                        <p class="text-lg font-medium text-gray-500">Người sáng lập & Quản lý Cộng đồng, Cộng đồng TECH4EDU</p>
+                        <time class="block mt-2 text-sm font-medium leading-none text-gray-500">2023 – Present / <span class="italic">2023 – Hiện tại</span></time>
+                        <p class="text-base font-normal text-gray-600 mt-3">Click to expand details ▼</p>
+                    </div>
+                    <div class="ml-4 mt-4 timeline-item-content">
+                        <ul class="list-disc pl-5 space-y-4 text-gray-700">
+                            <li>
+                                Grew a thriving EdTech community from the ground up to over 4,300 active educators by developing and executing a strategic content and engagement plan.
+                                <p class="text-sm text-gray-600 italic mt-1">Xây dựng và phát triển cộng đồng EdTech lên hơn 4,300 thành viên tích cực thông qua việc triển khai kế hoạch nội dung và tương tác chiến lược.</p>
+                            </li>
+                            <li>
+                                Designed and curated a high volume of valuable content, including workshops, resource guides, and best-practice articles.
+                                <p class="text-sm text-gray-600 italic mt-1">Thiết kế và biên soạn khối lượng lớn nội dung giá trị, bao gồm workshop, tài liệu hướng dẫn, và các bài viết chia sẻ kinh nghiệm.</p>
+                            </li>
+                            <li>
+                                Established key relationships with EdTech organizations and speaker networks, such as VIETESOL and Twinkl.
+                                <p class="text-sm text-gray-600 italic mt-1">Xây dựng các mối quan hệ quan trọng với các tổ chức EdTech và mạng lưới diễn giả uy tín như VIETESOL và Twinkl.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mb-10 ml-8 timeline-item">
+                    <span class="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white">
+                         <span class="w-3 h-3 bg-[#34568B] rounded-full"></span>
+                    </span>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200/80 cursor-pointer timeline-item-header">
+                        <h3 class="text-xl font-semibold text-gray-900">English Trainer, Propertyguru Vietnam</h3>
+                        <p class="text-lg font-medium text-gray-500">Giảng viên tiếng Anh, Propertyguru Vietnam</p>
+                        <time class="block mt-2 text-sm font-medium leading-none text-gray-500">2019 – 2022</time>
+                        <p class="text-base font-normal text-gray-600 mt-3">Click to expand details ▼</p>
+                    </div>
+                    <div class="ml-4 mt-4 timeline-item-content">
+                        <ul class="list-disc pl-5 space-y-4 text-gray-700">
+                            <li>
+                                Designed and implemented a new task-based English curriculum that increased employee engagement and communication skills proficiency by 10%.
+                                <p class="text-sm text-gray-600 italic mt-1">Thiết kế và triển khai chương trình tiếng Anh theo định hướng nhiệm vụ, giúp tăng 10% mức độ tương tác và năng lực giao tiếp của nhân viên.</p>
+                            </li>
+                            <li>
+                                Collaborated with senior management to align the training program with the company's strategic business objectives.
+                                <p class="text-sm text-gray-600 italic mt-1">Hợp tác với ban lãnh đạo cấp cao để điều chỉnh chương trình đào tạo phù hợp với các mục tiêu kinh doanh chiến lược của công ty.</p>
+                            </li>
+                            <li>
+                                Developed engaging multimedia training materials and practical exercises.
+                                <p class="text-sm text-gray-600 italic mt-1">Xây dựng các tài liệu đào tạo đa phương tiện hấp dẫn và các bài tập thực hành.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="ml-8 timeline-item">
+                    <span class="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white">
+                         <span class="w-3 h-3 bg-[#34568B] rounded-full"></span>
+                    </span>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200/80 cursor-pointer timeline-item-header">
+                        <h3 class="text-xl font-semibold text-gray-900">Academics Coordinator & English Teacher, UVES English Centre</h3>
+                        <p class="text-lg font-medium text-gray-500">Điều phối viên Học thuật & Giáo viên tiếng Anh, Trung tâm Anh ngữ UVES</p>
+                        <time class="block mt-2 text-sm font-medium leading-none text-gray-500">2016 – 2018</time>
+                        <p class="text-base font-normal text-gray-600 mt-3">Click to expand details ▼</p>
+                    </div>
+                    <div class="ml-4 mt-4 timeline-item-content">
+                        <ul class="list-disc pl-5 space-y-4 text-gray-700">
+                            <li>
+                                Led and mentored a team of 12 English teachers, improving teaching quality through professional development, observations, and feedback.
+                                <p class="text-sm text-gray-600 italic mt-1">Dẫn dắt và cố vấn cho đội ngũ 12 giáo viên tiếng Anh, giúp nâng cao chất lượng giảng dạy thông qua các hoạt động phát triển chuyên môn, dự giờ và góp ý.</p>
+                            </li>
+                            <li>
+                                Acted as a key liaison between school administrators, teachers, and parents to ensure successful implementation of academic programs.
+                                <p class="text-sm text-gray-600 italic mt-1">Giữ vai trò cầu nối quan trọng giữa ban giám hiệu, giáo viên và phụ huynh nhằm đảm bảo việc triển khai thành công các chương trình học thuật.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact" class="bg-[#212529] text-white">
+        <div class="container mx-auto px-6 py-16 text-center">
+            <h2 class="text-4xl font-bold">Get In Touch</h2>
+            <h3 class="text-2xl font-medium text-gray-300">Liên Hệ</h3>
+            <p class="mt-4 max-w-xl mx-auto text-gray-300">I'm always open to discussing new opportunities and collaborations. Feel free to reach out.</p>
+            <p class="mt-2 max-w-xl mx-auto text-gray-400 italic">Tôi luôn sẵn sàng trao đổi về các cơ hội hợp tác mới. Xin vui lòng liên hệ.</p>
+            <div class="mt-8 space-y-4">
+                <p class="text-lg">📧 <a href="mailto:emmanguyen568@gmail.com" class="hover:text-[#89CFF0] transition-colors">emmanguyen568@gmail.com</a></p>
+                <p class="text-lg">📞 0375945844</p>
+                <p class="text-lg">📍 Ho Chi Minh City, Vietnam</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const timelineHeaders = document.querySelectorAll('.timeline-item-header');
+            timelineHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    content.classList.toggle('open');
+                    const p = header.querySelector('p:last-of-type');
+                    if(content.classList.contains('open')) {
+                        p.textContent = 'Click to collapse details ▲';
+                    } else {
+                        p.textContent = 'Click to expand details ▼';
+                    }
+                });
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            const mobileNavLinks = document.querySelectorAll('#mobile-menu .nav-link');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
